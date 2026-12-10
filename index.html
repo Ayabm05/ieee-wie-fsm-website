@@ -16,20 +16,16 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
   <!-- Vercel Web Analytics -->
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/insights/script.js"></script>
-  <script>
-    (() => {
-      const savedTheme = localStorage.getItem('theme');
-      const systemTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      const theme = savedTheme || systemTheme;
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
-      document.documentElement.classList.add('intro-lock');
-    })();
-  </script>
+  
+<script>
+  (() => {
+    document.documentElement.dataset.theme = 'dark';
+    document.documentElement.style.colorScheme = 'dark';
+    document.documentElement.classList.add('intro-lock');
+    localStorage.setItem('theme', 'dark');
+  })();
+</script>
+
 
   <style>
    /* ===================== HERO ENTRANCE ANIMATION ===================== */
@@ -4607,113 +4603,28 @@ html[data-theme="dark"] .team-socials a:hover { background:#7A3E72; color:#FFF; 
 
   <script>
 
-    const themeToggleConfig = {
+   
+// ---------- DARK MODE ONLY ----------
+function applyTheme() {
+  document.documentElement.dataset.theme = 'dark';
+  document.documentElement.style.colorScheme = 'dark';
 
-      light: {
+  const wieThemeLogo = 'Logos/wie logo new new white.png';
 
-        label: 'Light mode',
+  const navIeeeLogo = document.getElementById('navIeeeLogo');
+  const mobileNavIeeeLogo = document.getElementById('mobileNavIeeeLogo');
+  const footerIeeeLogo = document.getElementById('footerIeeeLogo');
+  const wieLogo = document.getElementById('wie-logo');
 
-        ariaLabel: 'Switch to light mode',
+  if (navIeeeLogo) navIeeeLogo.src = wieThemeLogo;
+  if (mobileNavIeeeLogo) mobileNavIeeeLogo.src = wieThemeLogo;
+  if (footerIeeeLogo) footerIeeeLogo.src = wieThemeLogo;
+  if (wieLogo) wieLogo.src = wieThemeLogo;
+}
 
-        icon: 'fa-sun',
+// Apply dark mode permanently
+applyTheme();
 
-        nextTheme: 'light',
-
-      },
-
-      dark: {
-
-        label: 'Dark mode',
-
-        ariaLabel: 'Switch to dark mode',
-
-        icon: 'fa-moon',
-
-        nextTheme: 'dark',
-
-      }
-
-    };
-
-
-
-    function applyTheme(theme) {
-
-      const normalizedTheme = theme === 'dark' ? 'dark' : 'light';
-
-      document.documentElement.dataset.theme = normalizedTheme;
-
-      document.documentElement.style.colorScheme = normalizedTheme;
-
-      localStorage.setItem('theme', normalizedTheme);
-
-
-
-      const csthemelogo = normalizedTheme === 'light'
-
-  ? 'Logos/ieee-cs-black.svg'
-
-  : 'Logos/ieee-cs-white.svg';
-
-
-
-const wieThemeLogo = normalizedTheme === 'light'
-
-  ? 'Logos/wie logo new new white.png'
-
-  : 'Logos/wie logo new new white.png';
-
-
-
-const navIeeeLogo = document.getElementById('navIeeeLogo');
-
-const mobileNavIeeeLogo = document.getElementById('mobileNavIeeeLogo');
-
-const footerIeeeLogo = document.getElementById('footerIeeeLogo');
-
-const csLogo = document.getElementById('cs-logo');
-
-const wieLogo = document.getElementById('wie-logo');
-
-
-
-/* WIE logo in navbar */
-
-if (navIeeeLogo) navIeeeLogo.src = wieThemeLogo;
-
-
-
-/* WIE logo in mobile menu */
-
-if (mobileNavIeeeLogo) mobileNavIeeeLogo.src = wieThemeLogo;
-
-
-
-/* Footer */
-
-if (footerIeeeLogo) footerIeeeLogo.src = wieThemeLogo;
-
-
-
-/* Other logos */
-
-if (csLogo) csLogo.src = csthemelogo;
-
-if (wieLogo) wieLogo.src = wieThemeLogo;
-
-      const buttonConfig = themeToggleConfig[normalizedTheme === 'dark' ? 'dark' : 'light'];
-
-      document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
-
-        button.innerHTML = `<i class="fa-solid ${buttonConfig.icon}"></i><span class="theme-toggle-label">${buttonConfig.label}</span>`;
-
-        button.setAttribute('aria-label', buttonConfig.ariaLabel);
-
-        button.dataset.nextTheme = normalizedTheme === 'dark' ? 'light' : 'dark';
-
-      });
-
-    }
 
 
 
@@ -4811,21 +4722,7 @@ if (wieLogo) wieLogo.src = wieThemeLogo;
 
 
 
-    applyTheme(document.documentElement.dataset.theme || 'light');
-
-    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
-
-      button.addEventListener('click', () => {
-
-        const nextTheme = button.dataset.nextTheme === 'dark' ? 'dark' : 'light';
-
-        applyTheme(nextTheme);
-
-      });
-
-    });
-
-
+    applyTheme();
 
     // ---------- intro / splash: typewriter + logo flies into navbar ----------
 
