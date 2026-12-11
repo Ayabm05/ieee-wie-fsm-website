@@ -3687,6 +3687,12 @@ html[data-theme="dark"] .team-socials a:hover { background:#7A3E72; color:#FFF; 
 
 
 }
+/* TEMPORARY TEAM VISIBILITY TEST */
+.team-card {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
   </style>
 
 </head>
@@ -4903,8 +4909,7 @@ applyTheme();
    
 // ---------- optimized scroll reveal ----------
 const revealEls = document.querySelectorAll(
- '.reveal, .tl-item, .unit-card'
-);
+  '.reveal, .tl-item, .unit-card')
 
 const revealObserver = new IntersectionObserver((entries, observer) => {
   entries.forEach(entry => {
