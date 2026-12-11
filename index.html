@@ -3763,7 +3763,7 @@ html[data-theme="dark"] .team-socials a:hover { background:#7A3E72; color:#FFF; 
     <div class="container">
 
       <img id="navIeeeLogo" alt="IEEE Wie FSM " src="Logos/ieee-wie-purple.png">
-      </a>
+
       <div class="nav-links">
         <a href="#home">Home</a>
         <a href="#about">About</a>
@@ -3781,14 +3781,17 @@ html[data-theme="dark"] .team-socials a:hover { background:#7A3E72; color:#FFF; 
 
   <div class="mobile-menu" id="mobileMenu">
     <div class="mobile-menu-top">
-      <span class="brand" style="color:var(--text);">
-        <img id="mobileNavIeeeLogo" src="Logos/ieee-wie-purple.png" alt="IEEE Wie FSM"
-          style="height:40px; width:auto; filter: none;">
-      </button>
-      <button class="mobile-menu-close" id="closeMenu" aria-label="Close menu"><svg class="icon">
-          <use href="#i-close" />
-        </svg></button>
-    </div>
+  <span class="brand" style="color:var(--text);">
+    <img id="mobileNavIeeeLogo" src="Logos/ieee-wie-purple.png"
+      alt="IEEE Wie FSM" style="height:40px; width:auto; filter:none;">
+  </span>
+
+  <button class="mobile-menu-close" id="closeMenu" aria-label="Close menu">
+    <svg class="icon">
+      <use href="#i-close" />
+    </svg>
+  </button>
+</div>
     <nav>
       <a href="#home">Home</a>
       <a href="#about">About</a>
@@ -4714,20 +4717,29 @@ applyTheme();
 
     // ---------- mobile menu ----------
 
-    const openBtn = document.getElementById('openMenu');
+const openBtn = document.getElementById('openMenu');
+const closeBtn = document.getElementById('closeMenu');
+const mobileMenu = document.getElementById('mobileMenu');
 
-    const closeBtn = document.getElementById('closeMenu');
+if (openBtn && mobileMenu) {
+  openBtn.addEventListener('click', () => {
+    mobileMenu.classList.add('open');
+  });
+}
 
-    const mobileMenu = document.getElementById('mobileMenu');
+if (closeBtn && mobileMenu) {
+  closeBtn.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+  });
+}
 
-    openBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
-
-    closeBtn.addEventListener('click', () => mobileMenu.classList.remove('open'));
-
-    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
-
-
-
+if (mobileMenu) {
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+    });
+  });
+}
     applyTheme();
 
     // ---------- intro / splash: typewriter + logo flies into navbar ----------
@@ -4977,6 +4989,17 @@ revealEls.forEach(el => revealObserver.observe(el));
       const panelVisit = document.getElementById('unitPanelVisit');
 
       const closeBtn = document.getElementById('unitPanelClose');
+
+      if (
+  !overlay || !panel || !panelTop || !panelLogo ||
+  !panelTitle || !panelSummary || !panelDescription ||
+  !panelStats || !panelFounded || !panelBoard ||
+  !panelMembers || !panelSpecialization || !panelTags ||
+  !panelVisit || !closeBtn
+) {
+  console.warn('Unit panel: some required elements are missing.');
+  return;
+}
 
 
 
